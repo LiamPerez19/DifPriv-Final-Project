@@ -50,7 +50,7 @@ def laplace_sample(s: int, t: int):
                     v += 1
             #check answer validity
             x = u + (t * v)
-            y = math.floor(x / s)
+            y = math.floor(float(x / s))
             b = st.bernoulli.rvs(0.5) #this specific bernoulli sampling does not use algorithm 1 for some reason
             z = (1 - (2 * b)) * y
             if b != 1 or y != 0: #if both conditions fail, the loop restarts from the top
@@ -72,19 +72,24 @@ def gaussian_sample(var):
     return y
 
 #helper method to run Algorithm 3 on each item in a list, then return the list of results
-def gaussians_from_array(vars):
+def gaussians_from_array(vars, sig2):
     outputs = []
     for v in vars:
-        outputs.append((v + gaussian_sample(v)) % 2)
+        noise = gaussian_sample(sig2)
+        final = (v + noise) % 2
+        outputs.append(final)
     return outputs
 
 #Testing should be good? It looks right
+#IMPORTANT bit of minutia:
+#given t = 2 (in other words, floor(sigma) = 1), the mechanism always returns even-number noise
+#this is unsuitable for {0,1}^n. Do not provide sigma values on [1,4]
 
 # def main():
 #     #add test stuff as needed
-#     print(gaussian_sample(1))
-#     print(gaussian_sample(2))
-#     print(gaussian_sample(1.5))
+#     print(gaussian_sample(0.5))
+#     print(gaussian_sample(4))
+#     print(gaussian_sample(9))
 #     return 0
 
 # if __name__ == "__main__":
