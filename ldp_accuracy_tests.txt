@@ -211,4 +211,4 @@ Result
 32,50:4.421801640173438,2.690079931584956
 64,50:2.257486999401416,2.1844028186549274
 
-Conclusion: local-DP does inflict some accuracy loss, but it is loosely negatively correlated with both n and delta
+Conclusion: local-DP does inflict some accuracy loss at low n and low delta, but it becomes negligible at high delta
