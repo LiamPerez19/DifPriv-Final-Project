@@ -21,9 +21,9 @@ def estimate_divergence(n, epsilon, beta, eta, a, b):
     sample_a = []
     sample_b = []
     for x in range(r):
-        sample_a.append(a[int(dg.st.uniform.rvs(loc=0,scale=(n-1)))])
+        sample_a.append(a[round(dg.st.uniform.rvs(loc=0,scale=(n-1)))])
     for y in range(r):
-        sample_b.append(b[int(dg.st.uniform.rvs(loc=0,scale=(n-1)))])
+        sample_b.append(b[round(dg.st.uniform.rvs(loc=0,scale=(n-1)))])
     counts_a = [0,0]
     counts_b = [0,0]
     ranges = []

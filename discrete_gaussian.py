@@ -1,5 +1,6 @@
 import scipy.stats as st
 import math
+import random
 
 #Implementation of the efficient mechanism for sampling a discrete Gaussian using only computer randomness, from Cannone et all pp.31-33
 
@@ -36,7 +37,7 @@ def laplace_sample(s: int, t: int):
     z = 0
     outer = True
     while outer:
-        u = st.uniform.rvs(loc=0, scale=(t-1))
+        u = round(st.uniform.rvs(loc=0,scale=(t-1)))
         d = bern_sample(math.exp(float(float(u * -1) / float(t))))
         if d != 0:
             v = 0
@@ -85,12 +86,12 @@ def gaussians_from_array(vars, sig2):
 #given t = 2 (in other words, floor(sigma) = 1), the mechanism always returns even-number noise
 #this is unsuitable for {0,1}^n. Do not provide sigma values on [1,4]
 
-# def main():
-#     #add test stuff as needed
-#     print(gaussian_sample(0.5))
-#     print(gaussian_sample(4))
-#     print(gaussian_sample(9))
-#     return 0
+def main():
+    #add test stuff as needed
+    print(gaussian_sample(1))
+    print(gaussian_sample(1))
+    print(gaussian_sample(1))
+    return 0
 
-# if __name__ == "__main__":
-#     main()
+if __name__ == "__main__":
+    main()
