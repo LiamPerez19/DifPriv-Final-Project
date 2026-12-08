@@ -18,7 +18,7 @@ def radius_skellam(r: int, x: int, y: int, mu):
     #if outside the radius, M(y | x) = 0
     return 0
 
-def radius_skellam_selectino(r: int, x: int, mu):
+def radius_skellam_selection(r: int, x: int, mu):
     pdf = []
     i = 0
     for item in range((-1 * r), r+1, 1):
