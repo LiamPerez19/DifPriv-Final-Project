@@ -31,7 +31,6 @@ def radius_skellam_selection(r: int, x: int, mu):
     for i in range(len(pdf)):
         pdf[i] /= pdf[len(pdf) - 1]
 
-    print(pdf)
     rng = random.random()
     for j in range(len(pdf)):
         if rng <= pdf[j]:
@@ -39,3 +38,13 @@ def radius_skellam_selection(r: int, x: int, mu):
 
     print("failed - returning")
     return r + 1
+
+def main():
+    #add test stuff as needed
+    with open('sk_result.txt','w') as f:
+        for i in range(2000):
+            f.write(str(radius_skellam_selection(3,0,2)) + "\n")
+    return 0
+
+if __name__ == "__main__":
+    main()

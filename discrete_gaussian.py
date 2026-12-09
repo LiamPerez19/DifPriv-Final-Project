@@ -82,15 +82,11 @@ def gaussians_from_array(vars, sig2):
     return outputs
 
 #Testing should be good? It looks right
-#IMPORTANT bit of minutia:
-#given t = 2 (in other words, floor(sigma) = 1), the mechanism always returns even-number noise
-#this is unsuitable for {0,1}^n. Do not provide sigma values on [1,4]
-
 def main():
     #add test stuff as needed
-    print(gaussian_sample(1))
-    print(gaussian_sample(1))
-    print(gaussian_sample(1))
+    with open('dg_result.txt','w') as f:
+        for i in range(2000):
+            f.write(str(gaussian_sample(1)) + "\n")
     return 0
 
 if __name__ == "__main__":
