@@ -20,8 +20,6 @@ def estimate_divergence(radius, epsilon, beta, eta, mu):
         b = sp.radius_skellam_selection(radius, rng, mu)
         counts_1[a+radius] += 1
         counts_2[b+radius] += 1
-    print(counts_1)
-    print(counts_2)
     #test histogram divergence
     zsum1 = 0.0
     zsum2 = 0.0
