@@ -10,26 +10,30 @@ import random
 def radius_skellam(r: int, x: int, y: int, mu):
     zsk = 0.0
     for item in range((-1 * r), r+1, 1):
-        zsk += st.skellam.pmf(item, (mu / 2), (mu / 2)) #symmetric Skellam distribution for all valid r
-
+        zsk += st.skellam.pmf(item, mu, mu) #symmetric Skellam distribution for all valid r
     if abs(y - x) <= r:
-        return st.skellam.pmf((y - x), (mu/2), (mu/2))
+        return st.skellam.pmf((y - x), mu, mu) / zsk
 
     #if outside the radius, M(y | x) = 0
     return 0
 
 def radius_skellam_selection(r: int, x: int, mu):
     pdf = []
-    i = 0
     for item in range((-1 * r), r+1, 1):
-        if i == 0:
+        i = item + r
+        if item == -1 * r:
             pdf.append(radius_skellam(r,x,item,mu))
+        # elif item == r:
+        #     pdf.append(1)
         else:
             pdf.append(radius_skellam(r,x,item,mu) + pdf[i-1])
+    for i in range(len(pdf)):
+        pdf[i] /= pdf[len(pdf) - 1]
 
     rng = random.random()
     for j in range(len(pdf)):
         if rng <= pdf[j]:
             return (j - r)
 
+    print("failed - returning")
     return r + 1
