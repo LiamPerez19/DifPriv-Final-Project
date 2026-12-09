@@ -7,13 +7,22 @@ def estimate_divergence(radius, epsilon, beta, eta, d1, d2):
     m = (2*radius)+1 #universe of size m refers to {-r, 1-r, ..., 0, ..., r-1, r}
     lmb = max(4 * m * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(beta, -2), 12 * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(eta, 2))
     r = sp.st.poisson.rvs(lmb)
-    print(f"r = {r}")
 
-    #generate two samples of size r
-    zsum = 0.0
+    #generate two samples of size r, construct histograms
+    counts_1 = [0] * m
+    counts_2 = [0] * m
     for i in range(r):
         rng = round(sp.st.uniform.rvs(loc=0,scale=499))
-        zsum += float((d1[rng] - (math.pow(math.e, epsilon) * d2[rng])) / r)
+        counts_1[d1[rng]] += 1
+        counts_2[d2[rng]] += 1
+
+    #test histogram divergence
+    zsum = 0.0
+    rec = float(1.0 / r)
+    for j in range(m):
+        test = float(counts_1[j] - (math.pow(math.e, epsilon) * counts_2[j])) * rec
+        test2 = float(counts_2[j] - (math.pow(math.e, epsilon) * counts_1[j])) * rec
+        zsum += max(0,test,test2)
 
     return (-1 * eta) + zsum
 
@@ -37,9 +46,9 @@ def main():
             b[i] += sp.radius_skellam_selection(r, b[i], mu)
             if b[i] > r: b[i] -= ((2*r)+1)
         print("Mechanism run on both datasets")
-        f1 = estimate_divergence(r,epsilon,0.33,0.99,a,b)
+        f1 = estimate_divergence(r,epsilon,0.33,0.33,a,b)
         print(f"f1 = {f1}")
-        f2 = estimate_divergence(r,epsilon,0.33,0.99,b,a)
+        f2 = estimate_divergence(r,epsilon,0.33,0.33,b,a)
         print(f"f2 = {f2}")
         if max(f1,f2) > dlt:
             print(f"W.P. 2/3 the mechanism is not ({epsilon},{dlt})-DP")
