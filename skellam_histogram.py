@@ -4,22 +4,23 @@ import sparse_kernels as sp
 
 def estimate_divergence(radius, epsilon, beta, eta, mu):
     #define universe size and sample size
-    m = (2*radius)+1 #universe of size m refers to {-r, 1-r, ..., 0, ..., r-1, r}
+    m = (4*radius)+1 #universe of size m refers to {-r, 1-r, ..., 0, ..., r-1, r}
     lmb = max(4 * m * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(beta, -2), 12 * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(eta, 2))
     r = sp.st.poisson.rvs(lmb)
+    # print(f"lmb = {lmb}, r = {r}")
 
     #generate two samples of size r off neighboring datasets, construct histograms
     counts_1 = [0] * m
     counts_2 = [0] * m
     for i in range(r):
-        rng = round(sp.st.uniform.rvs(loc=-radius,scale=radius+1))
-        rng2 = rng
+        rng = round(sp.st.uniform.rvs(loc=-radius,scale=(radius+1)))
+        rng2 = round(sp.st.uniform.rvs(loc=-radius,scale=(radius+1)))
         if i == 1: rng2 += 1
-        if rng > m: rng -= m
+        if rng > radius: rng -= (2 * radius)
         a = sp.radius_skellam_selection(radius, rng, mu)
         b = sp.radius_skellam_selection(radius, rng, mu)
-        counts_1[a+radius] += 1
-        counts_2[b+radius] += 1
+        counts_1[a+(2*radius)] += 1
+        counts_2[b+(2*radius)] += 1
     #test histogram divergence
     zsum1 = 0.0
     zsum2 = 0.0
