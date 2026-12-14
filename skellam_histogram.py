@@ -5,7 +5,8 @@ import sparse_kernels as sp
 def estimate_divergence(radius, epsilon, beta, eta, mu):
     #define universe size and sample size
     m = (4*radius)+1 #universe of size m refers to {-r, 1-r, ..., 0, ..., r-1, r}
-    lmb = max(4 * m * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(beta, -2), 12 * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(eta, 2))
+    # lmb = max(4 * m * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(beta, -2), 12 * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(eta, 2))
+    lmb = 4 * m * (1 + math.pow(math.e, 2 * epsilon)) * math.pow(beta, -2)
     r = sp.st.poisson.rvs(lmb)
     # print(f"lmb = {lmb}, r = {r}")
 
@@ -31,7 +32,8 @@ def estimate_divergence(radius, epsilon, beta, eta, mu):
         zsum1 += max(0,test)
         zsum2 += max(0,test2)
 
-    return (-1 * eta) + max(zsum2,zsum1)
+    # return (-1 * eta) + max(zsum1,zsum2)
+    return max(zsum2,zsum1)
 
 def main():
     epsilon = float(input("Enter the value of epsilon: "))

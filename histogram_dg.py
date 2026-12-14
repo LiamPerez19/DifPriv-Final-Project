@@ -15,7 +15,8 @@ def pick_delta(var, epsilon):
 
 #implements algorithm 3 of the Histogram tester from DP-Auditorium for my Discrete Gaussian on {0,1}^n
 def estimate_divergence(n, epsilon, beta, eta, a, b):
-    lamb = max(4 * n * (1 + (math.pow(math.e, 2 * epsilon))) * math.pow(beta, -2), 12 * (1 + (math.pow(math.e, 2 * epsilon))) * math.pow(eta, -2))
+    # lamb = max(4 * n * (1 + (math.pow(math.e, 2 * epsilon))) * math.pow(beta, -2), 12 * (1 + (math.pow(math.e, 2 * epsilon))) * math.pow(eta, -2))
+    lamb = 4 * n * (1 + (math.pow(math.e, 2 * epsilon))) * math.pow(beta, -2)
     r = dg.st.poisson.rvs(lamb)
     print(f"sample count {r}")
     sample_a = []
@@ -36,12 +37,13 @@ def estimate_divergence(n, epsilon, beta, eta, a, b):
             counts_b[1] += 1
         else:
             counts_b[0] += 1
-    for c in range(r):
-        ranges.append(float(sample_a[c] + (math.pow(math.e, epsilon) * sample_b[c])) / float(r))
+    for c in range(2):
+        ranges.append(float(counts_a[c] - (math.pow(math.e, epsilon) * counts_b[c])) / float(r))
     print(f"count results [{counts_a[0]},{counts_a[1]}] and [{counts_b[0]},{counts_b[1]}]")
-    divergence = (-1 * eta)
+    # divergence = (-1 * eta)
+    divergence = 0
     for w in range(len(ranges)):
-        divergence += ranges[w]
+        divergence = max(divergence, ranges[w])
     print(f"divergence result: {divergence}")
     return divergence
 
