@@ -1,6 +1,5 @@
 import scipy.stats as st
 import math
-import random
 
 #Implementation of the efficient mechanism for sampling a discrete Gaussian using only computer randomness, from Cannone et all pp.31-33
 
