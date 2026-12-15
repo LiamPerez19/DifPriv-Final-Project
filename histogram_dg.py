@@ -43,13 +43,12 @@ def estimate_divergence(n, epsilon, beta, eta, a, b):
     # divergence = (-1 * eta)
     divergence = 0
     for w in range(len(ranges)):
-        divergence = max(divergence, ranges[w])
+        divergence = max(divergence, divergence + ranges[w])
     print(f"divergence result: {divergence}")
     return divergence
 
-def histogram_tester(t, n, epsilon, var, beta, eta):
-    delta = pick_delta(var, epsilon)
-    print(f"Delta = {delta}")
+def histogram_tester(t, n, epsilon, var, beta, dlt):
+    delta = dlt
     for i in range(t):
         a = gen_dataset(n)
         b = a
@@ -58,8 +57,8 @@ def histogram_tester(t, n, epsilon, var, beta, eta):
         a = dg.gaussians_from_array(a, var)
         b = dg.gaussians_from_array(b, var)
         print("Neighboring datasets randomized")
-        d1 = estimate_divergence(n, epsilon, beta, eta, a, b)
-        d2 = estimate_divergence(n, epsilon, beta, eta, b, a)
+        d1 = estimate_divergence(n, epsilon, beta, 1, a, b)
+        d2 = estimate_divergence(n, epsilon, beta, 1, b, a)
         print("Divergences estimated")
         if max(d1, d2) > delta:
             print(f"W.P. 1 - {beta}, the mechanism is not private.")
@@ -76,8 +75,8 @@ def main():
     epsilon = float(input("type epsilon: "))
     var = float(input("type var: "))
     beta = float(input("type beta: "))
-    eta = float(input("type eta: "))
-    histogram_tester(t,n,epsilon,var,beta,eta)
+    dlt = float(input("type delta: "))
+    histogram_tester(t,n,epsilon,var,beta,dlt)
     return 0
 
 if __name__ == "__main__":
